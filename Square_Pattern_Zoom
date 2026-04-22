@@ -1,0 +1,65 @@
+import turtle
+import random
+
+
+#==================================================
+# Functions
+#==================================================
+
+def plotPoint(x, y):
+	debayan.setposition(zoom*(x - size/2), zoom*(y - size/2))
+	debayan.dot(dotsize*zoom)
+
+#==================================================
+# basic setup
+#==================================================
+
+debayan = turtle.Turtle()
+
+# for high speed animation
+#debayan.speed(0) 
+
+# instant speed (do not animate)
+# but needs to do turtle.update() to render
+turtle.tracer(0,0)
+
+
+#==================================================
+# code
+#==================================================
+
+# what resolution do we want
+# i.e., how big should the original pattern be
+size    = 200 # so 200 x 200 pixels
+dotsize = 2   # might as well set this here
+zoom    = 4   # expand later in plotPoint
+
+# changing these settings will give you different patterns
+# you're moving around on this huge pattern
+# x,y is the bottom-left corner of a square with side = xysize
+x = 40 # 28 43
+y = 150 # 167 287
+xysize = 45 # 40 70
+
+color = ["violet", "indigo", "blue", "green", "yellow", "orange", "red"]
+# depending upon your device, you might not have some of these colors defined
+
+#==================================================
+
+debayan.penup()
+
+for i in range(size):
+	for j in range(size):
+		a = x + i*xysize/size
+		b = y + j*xysize/size
+		c = int(a*a + b*b)
+		debayan.pencolor( color[  c% len(color)  ] )
+		plotPoint(i, j)
+
+
+#==================================================
+# finish up
+#==================================================
+turtle.update() # need to do this if tracer(0,0)
+turtle.done() # so it doesn't disappear after rendering
+

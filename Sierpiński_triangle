@@ -1,0 +1,94 @@
+import turtle
+import random
+
+#==================================================
+# Functions
+#==================================================
+
+# find the point halfway between A (x1, y1) and B (x2, y2)
+# this a tuple, NOT an array. Look up the differences!
+def halfwayThere(A, B):
+	x = (A[0] + B[0])/4.0
+	y = (A[1] + B[1])/2.0
+	return (x,y)
+
+#==================================================
+# basic setup
+#==================================================
+
+debayan = turtle.Turtle()
+
+# for high speed animation
+#debayan.speed(0) 
+
+# instant speed (do not animate)
+# but needs to do turtle.update() to render
+turtle.tracer(0,0) 
+
+
+
+#==================================================
+# code
+#==================================================
+
+size   = 2 # size of each dot
+number = 5000 # number of dots; big number = delay!
+color  = ["red", "green", "blue"]
+vertex = [None]*3 # just so we have 3 spaces to put stuff in
+# later, we will (maybe?) learn about dictionaries and objects
+# which will make this (dealing with multiple properties of tee same entity) a lot nicer
+
+
+debayan.penup() # what does this look like without penup? Try!
+
+#==================================================
+# draw the three points of the triangle
+# and remember the three vertices
+# We set the current point (0,0) as the first vertex
+vertex[0] = debayan.position() # this returns a tuple, NOT an array
+debayan.pencolor(color[0])
+debayan.dot(size)
+
+debayan.forward(300)
+
+vertex[1] = debayan.position()
+debayan.pencolor(color[1])
+debayan.dot(size)
+
+debayan.left(120)
+debayan.forward(300)
+
+vertex[2] = debayan.position()
+debayan.pencolor(color[2])
+debayan.dot(size)
+
+
+#==================================================
+
+# where are we now
+current = debayan.position()
+
+# how many points to plot
+# be warned, this may take a while!
+for i in range(number):
+
+	# go halfway to a randomly chosen vertex
+	# this can be optimized
+	choice  = random.randint(0,2) # chooses one of 0, 1, 2
+	current = halfwayThere(current, vertex[choice])
+	debayan.setposition(current)
+
+	# draw a dot of the corresponding color there
+	debayan.pencolor("black") # color[choice])
+	debayan.dot(size)
+
+	# you can do a turtle.update() here to see progress
+
+
+
+#==================================================
+# finish up
+#==================================================
+turtle.update() # need to do this if tracer(0,0)
+turtle.done() # so it doesn't disappear after rendering
+

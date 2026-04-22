@@ -1,0 +1,112 @@
+import turtle
+import random
+
+#==================================================
+# Functions
+#==================================================
+
+# t is the turtle
+# A is the array, where the integers at positions i and j
+# need to be swapped
+def swap(A, i, j, t, dotsize):
+
+	# destroy the old dots for (i,A[i]) and (j,A[j])
+	# recall that these were spread out by multiplying by dotsize
+	t.pencolor("white")
+
+	t.setpos(i*dotsize, 0)
+	t.pendown()
+	t.setpos(i*dotsize, A[i]*dotsize)
+	t.penup()
+	t.dot(dotsize)
+
+	t.setpos(j*dotsize, 0)
+	t.pendown()
+	t.setpos(j*dotsize, A[j]*dotsize)
+	t.penup()
+	t.dot(dotsize)
+
+	#==============================
+	# the actual swap!!!
+	A[i], A[j] = A[j], A[i]
+	#==============================
+
+	# draw the new dots for i,A[i] and j,A[j]
+	# literally the same code as above, just with black!!
+	# we have changed A[i] and A[j] -- think about what that means
+	t.pencolor("black")
+
+	t.setpos(i*dotsize, 0)
+	t.pendown()
+	t.setpos(i*dotsize, A[i]*dotsize)
+	t.penup()
+	t.dot(dotsize)
+
+	t.setpos(j*dotsize, 0)
+	t.pendown()
+	t.setpos(j*dotsize, A[j]*dotsize)
+	t.penup()
+	t.dot(dotsize)
+
+
+#==================================================
+
+def selectionSort(L, t, dotsize):
+	n = len(L)
+	for i in range(n):
+		guess = i
+		for j in range(i+1, n):
+			if L[j] < L[guess]:
+				guess = j # since the item at j is even smaller than the item at guess
+
+		# at this point, guess is the location of the min element (i, n)
+		swap(L, guess, i, t, dotsize)
+
+#==================================================
+# list L, turtle t
+def displayList(L, t, dotsize):
+	n = len(L)
+	for i in range(n):
+		# multiplying by dotsize to spread it out
+		# otherwise "columns" are too close to each other
+		t.setpos(i*dotsize, 0)
+		t.pendown()
+		t.setpos(i*dotsize, L[i]*dotsize)
+		t.penup()
+		t.dot(dotsize)
+
+#==================================================
+# Settings
+#==================================================
+
+# create a shuffled list L with n integers
+n = 50 
+L = list(range(n))
+random.shuffle(L)
+
+
+debayan = turtle.Turtle()
+debayan.penup()
+debayan.speed(0)
+dotsize = 5
+
+#==================================================
+# Code
+#==================================================
+print("Initial (shuffled) list:")
+print(L)
+
+displayList(L, debayan, dotsize)
+
+selectionSort(L, debayan, dotsize)
+
+print("Sorted list:")
+print(L)
+
+
+
+
+#==================================================
+# Finishing up
+#==================================================
+turtle.done()

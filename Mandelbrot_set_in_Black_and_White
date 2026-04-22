@@ -1,0 +1,75 @@
+import turtle
+
+#==================================================
+# settings
+#==================================================
+
+# important setting: max count (when do we break)
+# this is usually a global constant
+maxCount = 100
+
+#==================================================
+# Functions/recipe pages!
+#==================================================
+
+def calcFunction(posx, posy):
+	count = 0
+	zx = 0
+	zy = 0
+	while (count < maxCount) and (zx*zx + zy*zy <= 4):
+		count = count + 1
+		xtemp = zx*zx - zy*zy
+		zy    = 2*zx*zy + posy
+		zx    = xtemp + posx
+	return count
+
+#==================================================
+# basic setup
+#==================================================
+
+T = turtle.Turtle()
+turtle.tracer(0,0) # no animation; needs turtle.update()
+T.penup()
+T.hideturtle()
+
+#==================================================
+# code
+#==================================================
+
+
+# what resolution do we want
+# this is our "computer pixel window"
+# i.e., how big should the original pattern be
+size = 250 # so (size x size) pixels
+zoom = 2   # make the plot bigger if needed!
+
+# this is our "math window"
+# changing these settings will give you different patterns
+# x,y is the bottom-left corner of a square with side = xysize
+x = -1.5
+y = -1
+xysize = 2
+
+#==================================================
+
+for p in range(size):
+	for q in range(size):
+
+		posx  = x + p*xysize/size
+		posy  = y + q*xysize/size
+
+		# count is somewhere between 0 and maxCount
+		count = calcFunction(posx, posy)
+
+		# colour according to whether this point escapes/diverges
+		if count < maxCount:
+			T.setposition(zoom*(p - size/2), zoom*(q - size/2))
+			T.dot(2*zoom)
+
+
+#==================================================
+# finish up
+#==================================================
+turtle.update() # need to do this if tracer(0,0)
+turtle.done() # so it doesn't disappear after rendering
+
